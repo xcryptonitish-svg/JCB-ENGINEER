@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCB Mechanical & Electrical Engineer</title>
+<meta name="description" content="JCB Mechanical and Electrical Engineer Professional Career Portfolio">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--yellow:#ffc400;--dark:#101820;--gray:#65717d}
+body{font-family:Arial,sans-serif;color:#222}
+header{
+background:var(--dark);color:white;padding:17px 6%;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:1000;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:bold;color:var(--yellow)}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--yellow)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* HOME */
+.hero{height:600px;position:relative;overflow:hidden;background:#222}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.slide.active{opacity:1}
+.overlay{
+position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0002);
+display:flex;align-items:center;padding:8%
+}
+.hero-content{max-width:700px;color:white}
+.hero-content .tag{color:var(--yellow);font-weight:bold;letter-spacing:2px}
+.hero-content h1{font-size:49px;line-height:1.2;margin:20px 0}
+.hero-content h1 span{color:var(--yellow)}
+.hero-content p{font-size:17px;line-height:1.8;margin-bottom:25px}
+.btn{display:inline-block;background:var(--yellow);color:#111;padding:14px 25px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin:5px}
+.btn:hover{background:white;transform:translateY(-3px)}
+.btn-outline{background:transparent;border:2px solid white;color:white}
+
+/* COMMON */
+section{padding:75px 7%}
+.heading{text-align:center;font-size:35px;margin-bottom:15px}
+.heading span{color:#e2aa00}
+.subtitle{text-align:center;color:var(--gray);max-width:700px;margin:0 auto 40px;line-height:1.8}
+.dark{background:var(--dark);color:white}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-grid img{width:100%;height:390px;object-fit:cover;border-radius:14px}
+.about-text h2{font-size:29px;margin-bottom:20px}
+.about-text p{line-height:1.9;color:var(--gray);margin-bottom:15px}
+
+/* CAREER */
+.career-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.career-card{
+background:white;color:#222;padding:30px;border-radius:13px;
+border-bottom:5px solid var(--yellow);transition:.35s
+}
+.career-card:hover{transform:translateY(-8px);box-shadow:0 15px 30px #0003}
+.career-top{display:flex;align-items:center;gap:17px;margin-bottom:18px}
+.career-icon{
+width:62px;height:62px;display:flex;align-items:center;
+justify-content:center;background:#fff1b5;color:#d29b00;
+border-radius:13px;font-size:27px;flex-shrink:0
+}
+.career-card h3{font-size:21px}
+.career-card p{color:var(--gray);line-height:1.8;margin-bottom:15px;font-size:14px}
+.career-card ul{list-style:none}
+.career-card li{margin:12px 0;font-size:14px}
+.career-card li i{color:#dba800;margin-right:9px}
+
+/* EXPERIENCE */
+.experience-grid,.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.info-card{background:white;padding:28px;border-radius:12px;border-left:5px solid var(--yellow);box-shadow:0 5px 20px #0001}
+.info-card i{font-size:30px;color:#dba800;margin-bottom:18px}
+.info-card h3{margin-bottom:12px}
+.info-card p{color:var(--gray);line-height:1.7}
+.project-card{background:#25313e;padding:28px;border-radius:12px;border-bottom:4px solid var(--yellow)}
+.project-card h3{color:var(--yellow);margin-bottom:15px}
+.project-card p{color:#ddd;line-height:1.8}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;transition:.4s}
+.gallery-grid img:hover{transform:scale(1.04)}
+
+/* CONTACT */
+.contact-section{background:linear-gradient(135deg,#101820,#263442);color:white}
+.contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;max-width:1150px;margin:auto}
+.contact-left h2{font-size:28px;margin-bottom:15px}
+.contact-left>p{color:#cbd1d7;line-height:1.8;margin-bottom:25px}
+.contact-card{display:flex;align-items:center;gap:17px;padding:19px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;margin-bottom:15px;transition:.3s}
+.contact-card:hover{background:#ffffff19;transform:translateX(5px);border-color:var(--yellow)}
+.contact-icon{width:52px;height:52px;flex-shrink:0;background:var(--yellow);color:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.contact-card h3{font-size:16px;margin-bottom:6px}
+.contact-card p{font-size:14px;color:#cbd1d7}
+.contact-card a{color:white;text-decoration:none}
+.contact-card a:hover{color:var(--yellow)}
+.social-links{display:flex;gap:12px;margin-top:25px}
+.social-links a{width:45px;height:45px;border:1px solid #ffffff50;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none}
+.social-links a:hover{background:var(--yellow);color:#111}
+
+/* FORM */
+.form-box{background:white;color:#222;padding:35px;border-radius:16px;box-shadow:0 15px 45px #0004}
+.form-box h2{font-size:26px;margin-bottom:8px}
+.form-sub{color:#777;font-size:14px;margin-bottom:25px;line-height:1.6}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{
+width:100%;padding:14px;border:1px solid #ddd;border-radius:7px;
+outline:none;font:inherit;font-size:14px;background:#fafafa
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+border-color:#e4b000;box-shadow:0 0 0 3px #ffc40025
+}
+.form-group textarea{height:120px;resize:vertical}
+.full{grid-column:1/-1}
+
+/* RESUME UPLOAD */
+.resume-upload{
+display:block;width:100%;padding:19px;
+border:2px dashed #e0b000;border-radius:9px;
+background:#fffbea;text-align:center;cursor:pointer;
+transition:.3s
+}
+.resume-upload:hover{background:#fff2bd}
+.resume-upload i{font-size:28px;color:#d6a000;margin-bottom:9px}
+.resume-upload strong{display:block;color:#222;margin-bottom:6px}
+.resume-upload small{color:#777}
+.resume-upload input{display:none}
+#fileName{display:block;margin-top:12px;color:#16864a;font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+
+.submit-btn{width:100%;padding:16px;background:var(--yellow);border:0;border-radius:7px;font-weight:bold;font-size:16px;cursor:pointer}
+.submit-btn:hover{background:#e3ac00}
+.form-note{font-size:12px;color:#888;margin-top:12px;line-height:1.6}
+
+.trust-strip{max-width:1150px;margin:35px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.trust-item{text-align:center;padding:20px 10px;background:#ffffff0d;border-radius:10px}
+.trust-item i{color:var(--yellow);font-size:23px;margin-bottom:10px}
+.trust-item h3{font-size:14px;margin-bottom:6px}
+.trust-item p{font-size:12px;color:#cbd1d7}
+footer{background:#090f15;color:white;text-align:center;padding:25px;line-height:2}
+footer span{color:var(--yellow)}
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:2000;background:#25d366;color:white;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 20px #0004}
+
+@media(max-width:850px){
+header{flex-wrap:wrap}
+.menu-btn{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0}
+nav.show{display:flex}
+nav a{padding:12px;border-top:1px solid #333}
+.about-grid,.contact-layout{grid-template-columns:1fr}
+.hero{height:530px}
+.hero-content h1{font-size:38px}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+section{padding:50px 5%}
+.hero{height:520px}
+.hero-content h1{font-size:32px}
+.hero-content p{font-size:15px}
+.heading{font-size:29px}
+.career-grid{grid-template-columns:1fr}
+.gallery-grid img{height:165px}
+.about-grid img{height:280px}
+.form-box{padding:23px 17px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.trust-strip{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo"><i class="fa-solid fa-gears"></i> JCB ENGINEER</div>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+<i class="fa-solid fa-bars"></i>
+</button>
+<nav id="navigation">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#career">Career</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=1800')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=1800')"></div>
+<div class="overlay">
+<div class="hero-content">
+<span class="tag">MECHANICAL & ELECTRICAL ENGINEERING</span>
+<h1>Professional <span>JCB Mechanical</span> & Electrical Engineer</h1>
+<p>Heavy Machinery Maintenance | Hydraulic Systems | Electrical Troubleshooting | Engine Diagnostics</p>
+<a href="#about" class="btn">Explore My Profile</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="heading">About <span>Me</span></h2>
+<p class="subtitle">Professional introduction and technical interests.</p>
+<div class="about-grid">
+<img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900" alt="Engineer working">
+<div class="about-text">
+<h2>JCB Mechanical & Electrical Engineer</h2>
+<p>I am interested in mechanical and electrical engineering with a focus on heavy construction machinery and equipment maintenance.</p>
+<p>My technical interests include machine inspection, preventive maintenance, hydraulic systems, electrical circuits and engine diagnostics.</p>
+<p>I believe in equipment safety, systematic troubleshooting, quality servicing and continuous technical learning.</p>
+<a href="#career" class="btn">Explore My Career</a>
+</div>
+</div>
+</section>
+
+<!-- CAREER (REPLACES SKILLS) -->
+<section class="dark" id="career">
+<h2 class="heading">My Professional <span>Career</span></h2>
+<p class="subtitle">Mechanical and electrical engineering expertise and career focus.</p>
+
+<div class="career-grid">
+<div class="career-card">
+<div class="career-top">
+<div class="career-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+<h3>Mechanical Maintenance</h3>
+</div>
+<p>Maintaining heavy construction equipment through systematic inspections, preventive servicing and mechanical troubleshooting.</p>
+<ul>
+<li><i class="fa-solid fa-check-circle"></i> Daily machine inspection</li>
+<li><i class="fa-solid fa-check-circle"></i> Preventive maintenance</li>
+<li><i class="fa-solid fa-check-circle"></i> Parts replacement & servicing</li>
+<li><i class="fa-solid fa-check-circle"></i> Mechanical fault identification</li>
+</ul>
+</div>
+
+<div class="career-card">
+<div class="career-top">
+<div class="career-icon"><i class="fa-solid fa-bolt"></i></div>
+<h3>Electrical Systems</h3>
+</div>
+<p>Understanding and troubleshooting electrical systems of construction machinery and equipment.</p>
+<ul>
+<li><i class="fa-solid fa-check-circle"></i> Electrical wiring inspection</li>
+<li><i class="fa-solid fa-check-circle"></i> Battery & charging systems</li>
+<li><i class="fa-solid fa-check-circle"></i> Sensor and switch testing</li>
+<li><i class="fa-solid fa-check-circle"></i> Electrical fault diagnosis</li>
+</ul>
+</div>
+
+<div class="career-card">
+<div class="career-top">
+<div class="career-icon"><i class="fa-solid fa-gears"></i></div>
+<h3>Hydraulic Systems</h3>
+</div>
+<p>Knowledge of hydraulic systems used in JCB and heavy machinery, focusing on performance and troubleshooting.</p>
+<ul>
+<li><i class="fa-solid fa-check-circle"></i> Hydraulic pump inspection</li>
+<li><i class="fa-solid fa-check-circle"></i> Cylinder and hose checking</li>
+<li><i class="fa-solid fa-check-circle"></i> Oil leakage identification</li>
+<li><i class="fa-solid fa-check-circle"></i> Hydraulic pressure testing</li>
+</ul>
+</div>
+
+<div class="career-card">
+<div class="career-top">
+<div class="career-icon"><i class="fa-solid fa-engine"></i></div>
+<h3>Engine Diagnostics</h3>
+</div>
+<p>Focused on diesel engine inspection, performance monitoring and maintenance procedures.</p>
+<ul>
+<li><i class="fa-solid fa-check-circle"></i> Diesel engine inspection</li>
+<li><i class="fa-solid fa-check-circle"></i> Engine oil & filter checking</li>
+<li><i class="fa-solid fa-check-circle"></i> Cooling system inspection</li>
+<li><i class="fa-solid fa-check-circle"></i> Engine performance monitoring</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<h2 class="heading">Professional <span>Experience</span></h2>
+<p class="subtitle">Technical responsibilities and important maintenance activities.</p>
+<div class="experience-grid">
+<div class="info-card"><i class="fa-solid fa-wrench"></i><h3>Machine Servicing</h3><p>Routine inspection, equipment servicing and preventive maintenance.</p></div>
+<div class="info-card"><i class="fa-solid fa-microchip"></i><h3>Fault Diagnosis</h3><p>Identifying technical problems and troubleshooting equipment faults.</p></div>
+<div class="info-card"><i class="fa-solid fa-shield-halved"></i><h3>Safety Inspection</h3><p>Following safety practices and inspection procedures during maintenance.</p></div>
+<div class="info-card"><i class="fa-solid fa-chart-line"></i><h3>Performance Monitoring</h3><p>Monitoring equipment performance and identifying maintenance requirements.</p></div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="dark" id="projects">
+<h2 class="heading">Technical <span>Work Areas</span></h2>
+<p class="subtitle">Construction machinery and important technical systems.</p>
+<div class="project-grid">
+<div class="project-card"><h3><i class="fa-solid fa-tractor"></i> JCB 3DX</h3><p>Backhoe loader systems, inspection, routine servicing and maintenance.</p></div>
+<div class="project-card"><h3><i class="fa-solid fa-truck-monster"></i> Heavy Machinery</h3><p>Construction equipment, mechanical components and maintenance procedures.</p></div>
+<div class="project-card"><h3><i class="fa-solid fa-bolt"></i> Electrical Systems</h3><p>Electrical circuits, wiring inspection, sensors and troubleshooting.</p></div>
+<div class="project-card"><h3><i class="fa-solid fa-gears"></i> Hydraulic Systems</h3><p>Hydraulic cylinders, pumps, hoses, leakage and pressure inspection.</p></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2 class="heading">Machine <span>Gallery</span></h2>
+<p class="subtitle">Construction equipment and engineering photographs.</p>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700" alt="Construction work">
+<img src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=700" alt="Construction machinery">
+<img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700" alt="Engineer working">
+<img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=700" alt="Heavy machinery">
+</div>
+</section>
+
+<!-- CONTACT & RESUME -->
+<section class="contact-section" id="contact">
+<h2 class="heading">Let's <span>Connect</span></h2>
+<p class="subtitle">Have a job opportunity or professional enquiry? I would be happy to hear from you.</p>
+
+<div class="contact-layout">
+
+<div class="contact-left">
+<h2>Contact Information</h2>
+<p>Connect with me for job opportunities, engineering discussions and professional enquiries.</p>
+
+<div class="contact-card">
+<div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+<div><h3>Phone Number</h3><p><a href="tel:+919122252357">+91 9122252357</a></p></div>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+<div><h3>WhatsApp</h3><p><a href="https://wa.me/919122252357" target="_blank">Chat directly with me</a></p></div>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+<div><h3>Email Address</h3><p><a href="mailto:sagarraj15900@gmail.com">sagarraj15900@gmail.com</a></p></div>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+<div><h3>Location</h3><p>India</p></div>
+</div>
+
+<div class="social-links">
+<a href="https://wa.me/919122252357" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="tel:+919122252357" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+<a href="mailto:sagarraj15900@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+</div>
+</div>
+
+<!-- ENQUIRY FORM -->
+<div class="form-box">
+<h2>Send an Enquiry</h2>
+<p class="form-sub">Fill in your details and share your resume for job opportunities.</p>
+
+<form id="contactForm">
+
+<div class="form-grid">
+<div class="form-group">
+<label>Your Full Name *</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+</div>
+
+<div class="form-group">
+<label>Phone Number *</label>
+<input type="tel" id="phone" placeholder="Enter phone number" required>
+</div>
+
+<div class="form-group full">
+<label>Email Address *</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group full">
+<label>Enquiry Type *</label>
+<select id="enquiry" required>
+<option value="">Select Enquiry Type</option>
+<option>Job Opportunity</option>
+<option>Mechanical Engineer Position</option>
+<option>Electrical Engineer Position</option>
+<option>Service Engineer Position</option>
+<option>Technical Discussion</option>
+<option>Other Enquiry</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label>Subject</label>
+<input type="text" id="subject" placeholder="Enter subject">
+</div>
+
+<!-- RESUME COLUMN -->
+<div class="form-group full">
+<label><i class="fa-solid fa-file-pdf"></i> Upload Your Resume</label>
+<label class="resume-upload" for="resume">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+<strong>Click Here to Upload Resume</strong>
+<small>PDF, DOC or DOCX | Maximum 5 MB</small>
+<span id="fileName">No file selected</span>
+<input type="file" id="resume" accept=".pdf,.doc,.docx">
+</label>
+</div>
+
+<div class="form-group full">
+<label>Your Message *</label>
+<textarea id="message" placeholder="Write your message here..." required></textarea>
+</div>
+</div>
+
+<button type="submit" class="submit-btn">
+Send Enquiry on WhatsApp <i class="fa-brands fa-whatsapp"></i>
+</button>
+
+<p class="form-note">
+<i class="fa-solid fa-lock"></i>
+Your details are not stored on this website. The resume filename is included in the WhatsApp message; attach the actual resume file manually in WhatsApp.
+</p>
+</form>
+</div>
+</div>
+
+<div class="trust-strip">
+<div class="trust-item"><i class="fa-solid fa-gears"></i><h3>Technical Expertise</h3><p>Mechanical & Electrical Systems</p></div>
+<div class="trust-item"><i class="fa-solid fa-shield-halved"></i><h3>Safety First</h3><p>Focus on Equipment Safety</p></div>
+<div class="trust-item"><i class="fa-solid fa-handshake"></i><h3>Professional Approach</h3><p>Career & Job Opportunities</p></div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 <span>JCB Engineer Portfolio</span> | All Rights Reserved</p>
+<p>Mechanical & Electrical Engineering</p>
+</footer>
+
+<a href="https://wa.me/919122252357" class="whatsapp" target="_blank">
+<i class="fa-brands fa-whatsapp"></i> WhatsApp
+</a>
+
+<script>
+function toggleMenu(){
+document.getElementById("navigation").classList.toggle("show");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navigation").classList.remove("show");
+});
+});
+
+// HOME IMAGE SLIDER
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+setInterval(()=>{
+slides[current].classList.remove("active");
+current=(current+1)%slides.length;
+slides[current].classList.add("active");
+},4000);
+
+// RESUME FILE NAME AND VALIDATION
+const resumeInput=document.getElementById("resume");
+
+resumeInput.addEventListener("change",function(){
+const file=this.files[0];
+const nameDisplay=document.getElementById("fileName");
+
+if(!file){
+nameDisplay.textContent="No file selected";
+return;
+}
+
+const allowed=/\.(pdf|doc|docx)$/i;
+if(!allowed.test(file.name)){
+alert("Please upload PDF, DOC or DOCX file only.");
+this.value="";
+nameDisplay.textContent="No file selected";
+return;
+}
+
+if(file.size>5*1024*1024){
+alert("Resume file must be smaller than 5 MB.");
+this.value="";
+nameDisplay.textContent="No file selected";
+return;
+}
+
+nameDisplay.textContent="Selected: "+file.name;
+});
+
+// CONTACT FORM TO WHATSAPP
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const email=document.getElementById("email").value.trim();
+const enquiry=document.getElementById("enquiry").value;
+const subject=document.getElementById("subject").value.trim();
+const message=document.getElementById("message").value.trim();
+const resume=resumeInput.files[0];
+
+const resumeName=resume?resume.name:"Not uploaded";
+
+const text=
+"NEW WEBSITE ENQUIRY\n\n"+
+"Name: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Email: "+email+"\n"+
+"Enquiry Type: "+enquiry+"\n"+
+"Subject: "+subject+"\n"+
+"Resume: "+resumeName+"\n"+
+"Message: "+message+
+(resume?"\n\nPlease ask me for the attached resume file.":"");
+
+const whatsappURL=
+"https://wa.me/919122252357?text="+encodeURIComponent(text);
+
+window.open(whatsappURL,"_blank");
+});
+</script>
+
+</body>
+</html>
